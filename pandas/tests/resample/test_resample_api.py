@@ -631,6 +631,42 @@ def test_agg_both_mean_std_named_result(cases, a_mean, b_std, agg):
     tm.assert_frame_equal(result, expected, check_like=True)
 
 
+def test_resample_aggregate_output_named_self():
+    # GH#72503
+    df = pd.DataFrame(
+        {"value": [1, 2, 3]},
+        index=pd.date_range("2020-01-01", periods=3, freq="D"),
+    )
+    result = df.resample("2D").aggregate(self=("value", "sum"))
+    expected = pd.DataFrame(
+        {"self": [3, 3]},
+        index=pd.date_range("2020-01-01", periods=2, freq="2D"),
+    )
+    tm.assert_frame_equal(result, expected)
+
+    # Series resample supports the same named aggregation
+    ser = pd.Series([1, 2, 3], index=pd.date_range("2020-01-01", periods=3, freq="D"))
+    result = ser.resample("2D").aggregate(self="sum")
+    tm.assert_frame_equal(result, expected)
+
+
+def test_groupby_resample_aggregate_output_named_self():
+    # GH#72503
+    df = pd.DataFrame(
+        {"g": ["a", "a", "b", "b"], "value": [1, 2, 3, 4]},
+        index=pd.date_range("2020-01-01", periods=4, freq="D"),
+    )
+    result = df.groupby("g").resample("2D").aggregate(self=("value", "sum"))
+    expected = pd.DataFrame(
+        {"self": [3, 7]},
+        index=pd.MultiIndex.from_arrays(
+            [["a", "b"], pd.DatetimeIndex(["2020-01-01", "2020-01-03"])],
+            names=["g", None],
+        ),
+    )
+    tm.assert_frame_equal(result, expected)
+
+
 def test_agg_both_mean_std_dict_of_list(cases, a_mean, a_std):
     expected = pd.concat([a_mean, a_std], axis=1)
     expected.columns = pd.MultiIndex.from_tuples([("A", "mean"), ("A", "std")])

@@ -6342,7 +6342,7 @@ class DataFrame(NDFrame, OpsMixin):
         value, refs = self._sanitize_column(value)
         self._mgr.insert(loc, column, value, refs=refs)
 
-    def assign(self, **kwargs) -> DataFrame:
+    def assign(self, /, **kwargs) -> DataFrame:
         r"""
         Assign new columns to a DataFrame.
 
@@ -14995,7 +14995,7 @@ class DataFrame(NDFrame, OpsMixin):
         return subset[key]
 
     def aggregate(
-        self, func=None, axis: Axis = 0, *args, **kwargs
+        self, /, func=None, axis: Axis = 0, *args, **kwargs
     ) -> DataFrame | Series:
         """
         Aggregate using one or more operations over the specified axis.

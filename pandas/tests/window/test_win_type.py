@@ -27,6 +27,15 @@ def win_types_special(request):
     return request.param
 
 
+def test_win_type_aggregate_output_named_self():
+    # GH#72503
+    pytest.importorskip("scipy")
+    df = pd.DataFrame({"value": [1.0, 2.0, 3.0]})
+    result = df.rolling(2, win_type="boxcar").aggregate(self=("value", "sum"))
+    expected = pd.DataFrame({"self": [np.nan, 3.0, 5.0]})
+    tm.assert_frame_equal(result, expected)
+
+
 def test_constructor(frame_or_series):
     # GH 12669
     pytest.importorskip("scipy")

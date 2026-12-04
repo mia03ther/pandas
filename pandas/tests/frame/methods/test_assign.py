@@ -82,3 +82,10 @@ class TestAssign:
         result = df.assign(C=lambda df: df.A, D=lambda df: df["A"] + df["C"])
         expected = pd.DataFrame([[1, 3, 1, 2], [2, 4, 2, 4]], columns=list("ABCD"))
         tm.assert_frame_equal(result, expected)
+
+    def test_assign_column_named_self(self):
+        # GH#72503
+        df = pd.DataFrame({"self": [1, 2, 3]})
+        result = df.assign(self=[4, 5, 6])
+        expected = pd.DataFrame({"self": [4, 5, 6]})
+        tm.assert_frame_equal(result, expected)

@@ -344,7 +344,7 @@ class Resampler(BaseGroupBy[Any], PandasObject):
         return super().pipe(func, *args, **kwargs)
 
     @final
-    def aggregate(self, func=None, *args, **kwargs):
+    def aggregate(self, /, func=None, *args, **kwargs):
         """
         Aggregate using one or more operations over the specified axis.
 
@@ -533,7 +533,7 @@ class Resampler(BaseGroupBy[Any], PandasObject):
         )
         return grouped
 
-    def _groupby_and_aggregate(self, how, *args, **kwargs):
+    def _groupby_and_aggregate(self, /, how, *args, **kwargs):
         """
         Re-evaluate the obj with a groupby aggregation.
         """
@@ -2059,7 +2059,7 @@ class _GroupByMixin(PandasObject, SelectionMixin[Any]):
         self.obj = parent.obj
 
     @no_type_check
-    def _apply(self, f, *args, **kwargs):
+    def _apply(self, /, f, *args, **kwargs):
         """
         Dispatch to _upsample; we are stripping all of the _upsample kwargs and
         performing the original function call on the grouped object.

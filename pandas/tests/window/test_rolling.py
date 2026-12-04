@@ -658,6 +658,14 @@ def test_rolling_window_as_string(center):
     tm.assert_series_equal(result, expected)
 
 
+def test_rolling_aggregate_output_named_self():
+    # GH#72503
+    df = pd.DataFrame({"value": [1.0, 2.0, 3.0]})
+    result = df.rolling(2).aggregate(self=("value", "sum"))
+    expected = pd.DataFrame({"self": [np.nan, 3.0, 5.0]})
+    tm.assert_frame_equal(result, expected)
+
+
 def test_min_periods1():
     # GH#6795
     df = pd.DataFrame([0, 1, 2, 1, 0], columns=["a"])

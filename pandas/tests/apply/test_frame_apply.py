@@ -1685,6 +1685,14 @@ def test_non_callable_aggregates(how):
     tm.assert_series_equal(result, expected)
 
 
+def test_aggregate_output_named_self():
+    # GH#72503
+    df = pd.DataFrame({"value": [1, 2, 3]})
+    result = df.aggregate(**{"self": ("value", "sum")})
+    expected = pd.DataFrame({"value": [6]}, index=["self"])
+    tm.assert_frame_equal(result, expected)
+
+
 @pytest.mark.parametrize("how", ["agg", "apply"])
 def test_size_as_str(how, axis):
     # GH 39934

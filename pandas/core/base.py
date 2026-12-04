@@ -283,7 +283,7 @@ class SelectionMixin(Generic[NDFrameT]):
             selection = key
         return selection
 
-    def aggregate(self, func, *args, **kwargs):
+    def aggregate(self, /, func, *args, **kwargs):
         raise AbstractMethodError(self)
 
     agg = aggregate

@@ -482,6 +482,14 @@ def test_non_callable_aggregates(how, kwds):
     tm.assert_series_equal(result, expected)
 
 
+def test_aggregate_output_named_self():
+    # GH#72503
+    ser = pd.Series([1, 2, 3])
+    result = ser.aggregate(self="sum")
+    expected = pd.Series([6], index=["self"])
+    tm.assert_series_equal(result, expected)
+
+
 def test_series_apply_no_suffix_index(by_row):
     # GH36189
     s = pd.Series([4] * 3)

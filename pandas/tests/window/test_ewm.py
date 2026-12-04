@@ -229,6 +229,14 @@ def test_ewm_aggregate_callable_gh41700(frame_or_series):
     tm.assert_equal(obj.agg("mean"), obj.mean())
 
 
+def test_ewm_aggregate_output_named_self():
+    # GH#72503
+    df = pd.DataFrame({"value": [1.0, 2.0, 3.0]})
+    result = df.ewm(span=1).aggregate(self=("value", "mean"))
+    expected = pd.DataFrame({"self": [1.0, 2.0, 3.0]})
+    tm.assert_frame_equal(result, expected)
+
+
 @pytest.mark.parametrize("method", ["sum", "std", "var", "cov", "corr"])
 def test_times_only_mean_implemented(frame_or_series, method):
     # GH 51695

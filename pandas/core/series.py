@@ -5274,7 +5274,7 @@ class Series(base.IndexOpsMixin, NDFrame):  # type: ignore[misc]
         return self
 
     def aggregate(
-        self, func=None, axis: Axis = 0, *args, **kwargs
+        self, /, func=None, axis: Axis = 0, *args, **kwargs
     ) -> DataFrame | Series:
         """
         Aggregate using one or more operations over the specified axis.

@@ -781,6 +781,14 @@ def test_numeric_only_frame(arithmetic_win_operators, numeric_only):
         tm.assert_frame_equal(result, expected)
 
 
+def test_expanding_aggregate_output_named_self():
+    # GH#72503
+    df = pd.DataFrame({"value": [1.0, 2.0, 3.0]})
+    result = df.expanding().aggregate(self=("value", "sum"))
+    expected = pd.DataFrame({"self": [1.0, 3.0, 6.0]})
+    tm.assert_frame_equal(result, expected)
+
+
 @pytest.mark.parametrize("kernel", ["corr", "cov"])
 @pytest.mark.parametrize("use_arg", [True, False])
 def test_numeric_only_corr_cov_frame(kernel, numeric_only, use_arg):

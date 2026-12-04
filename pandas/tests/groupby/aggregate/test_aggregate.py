@@ -759,6 +759,16 @@ class TestNamedAggregationSeries:
         expected = expected[["b", "a"]]
         tm.assert_frame_equal(result, expected)
 
+    def test_series_named_agg_self(self):
+        # GH#72503
+        ser = pd.Series([1, 2, 3, 4])
+        gr = ser.groupby([0, 0, 1, 1])
+        result = gr.agg(self="sum")
+        expected = pd.DataFrame(
+            {"self": [3, 7]}, columns=["self"], index=np.array([0, 1])
+        )
+        tm.assert_frame_equal(result, expected)
+
     def test_no_args_raises(self):
         gr = pd.Series([1, 2]).groupby([0, 1])
         with pytest.raises(TypeError, match="Must provide"):
@@ -832,6 +842,19 @@ class TestNamedAggregationDataFrame:
             },
             index=pd.Index(["a", "b"], name="group"),
             columns=["b_min", "a_min", "a_mean", "a_max", "b_max", "a_98"],
+        )
+        tm.assert_frame_equal(result, expected)
+
+    def test_named_agg_self(self):
+        # GH#72503
+        df = pd.DataFrame(
+            {"group": ["a", "a", "b", "b"], "A": [0, 1, 2, 3], "B": [5, 6, 7, 8]}
+        )
+        result = df.groupby("group").agg(self=("A", "sum"))
+        expected = pd.DataFrame(
+            {"self": [1, 5]},
+            index=pd.Index(["a", "b"], name="group"),
+            columns=["self"],
         )
         tm.assert_frame_equal(result, expected)
 
